@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>吴姝瑶 · 个人简历 | AI 追求者与探索者</title>
+<meta name="description" content="吴姝瑶个人简历——AI 音乐与游戏创作者，阿里巴巴达摩院人工智能训练师认证持有者。">
+<style>
+/* ============================================================
+   设计令牌 —— 黑客极简 · 星空
+============================================================ */
+:root{
+  --mono:"Cascadia Code","JetBrains Mono","Fira Code","Consolas","SF Mono","Menlo","Monaco",monospace;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --primary:#00ff9d;      /* 荧光绿 */
+  --primary-dim:#00cc7d;
+  --accent:#00d4ff;       /* 电光青 */
+  --third:#ff4ecd;        /* 霓虹品红 */
+  --warn:#ffd23f;
+
+  --bg:#030509;
+  --bg-soft:#070c12;
+  --card:rgba(9,16,22,.72);
+  --card-solid:#0a1017;
+  --text:#c8f0d8;
+  --text-soft:#5f8a74;
+  --line:rgba(0,255,157,.16);
+  --glow:0 0 18px rgba(0,255,157,.35);
+  --shadow:0 0 0 1px rgba(0,255,157,.08), 0 8px 30px rgba(0,0,0,.5);
+  --shadow-lift:0 0 0 1px rgba(0,255,157,.25), 0 14px 44px rgba(0,0,0,.6), 0 0 28px rgba(0,255,157,.22);
+  --radius:6px;
+  --dur:200ms;
+  --ease:cubic-bezier(.2,.9,.3,1.15);
+  --page-overlay:transparent;
+}
+/* 浅色模式：极简「终端纸」 */
+html[data-theme="light"]{
+  --primary:#008f5a;
+  --primary-dim:#007148;
+  --accent:#0083b3;
+  --third:#c02486;
+  --warn:#b8860b;
+  --bg:#eef2ec;
+  --bg-soft:#f7faf6;
+  --card:rgba(255,255,255,.8);
+  --card-solid:#ffffff;
+  --text:#15241c;
+  --text-soft:#5a6b60;
+  --line:rgba(0,143,90,.22);
+  --glow:0 0 0 rgba(0,0,0,0);
+  --shadow:0 2px 10px rgba(20,36,28,.06);
+  --shadow-lift:0 8px 24px rgba(20,36,28,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{
+  font-family:var(--mono),var(--sans);
+  color:var(--text);
+  background:radial-gradient(1200px 800px at 50% -10%, #0a1420 0%, #050910 45%, #02040a 100%);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+html[data-theme="light"] body{
+  background:radial-gradient(900px 600px at 50% -10%, #ffffff 0%, #eef2ec 70%);
+}
+::selection{background:var(--primary);color:#02120a}
+
+/* ============================================================
+   星空画布 / 扫描线 / 暗角
+============================================================ */
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;display:block}
+html[data-theme="light"] #stars{opacity:.16}
+#scanlines{
+  position:fixed;inset:0;z-index:60;pointer-events:none;
+  background:repeating-linear-gradient(0deg,
+    rgba(0,255,157,.035) 0px, rgba(0,255,157,.035) 1px,
+    transparent 1px, transparent 3px);
+  mix-blend-mode:screen;
+}
+html[data-theme="light"] #scanlines{opacity:.18;mix-blend-mode:normal}
+#vignette{
+  position:fixed;inset:0;z-index:59;pointer-events:none;
+  background:radial-gradient(120% 120% at 50% 50%, transparent 55%, rgba(0,0,0,.55) 100%);
+}
+html[data-theme="light"] #vignette{display:none}
+
+/* ============================================================
+   导航栏
+============================================================ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;gap:16px;
+  padding:10px clamp(14px,4vw,44px);
+  background:rgba(3,5,9,.78);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+html[data-theme="light"] .nav{background:rgba(238,242,236,.82)}
+.nav-logo{
+  font-weight:700;font-size:15px;letter-spacing:.04em;cursor:pointer;text-decoration:none;
+  color:var(--primary);white-space:nowrap;font-family:var(--mono);
+  text-shadow:0 0 12px rgba(0,255,157,.5);
+}
+.nav-logo .prompt{opacity:.6;margin-right:2px}
+.nav-links{display:flex;gap:2px;flex:1;flex-wrap:wrap}
+.nav-links a{
+  color:var(--text-soft);text-decoration:none;font-size:12.5px;letter-spacing:.05em;
+  padding:5px 11px;border-radius:4px;font-family:var(--mono);
+  transition:color var(--dur),background var(--dur),text-shadow var(--dur);
+  white-space:nowrap;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--primary);background:rgba(0,255,157,.08);text-shadow:0 0 10px rgba(0,255,157,.5)}
+.nav-actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:36px;height:36px;border-radius:6px;cursor:pointer;
+  border:1px solid var(--line);background:transparent;color:var(--text);
+  font-size:15px;font-family:var(--mono);
+  transition:transform var(--dur) var(--ease),box-shadow var(--dur),border-color var(--dur),color var(--dur);
+}
+.icon-btn:hover{transform:translateY(-2px);border-color:var(--primary);color:var(--primary);box-shadow:var(--glow)}
+.icon-btn:active{transform:scale(.92)}
+
+/* ============================================================
+   Hero（终端风）
+============================================================ */
+.hero{
+  position:relative;z-index:2;
+  min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+  padding:110px 20px 80px;
+}
+.avatar-wrap{position:relative;width:150px;height:150px;margin-bottom:30px}
+.avatar-ring{
+  position:absolute;inset:-9px;border-radius:50%;
+  border:1px solid transparent;
+  background:conic-gradient(from 0deg,transparent 0%,var(--primary) 12%,transparent 30%,transparent 50%,var(--accent) 62%,transparent 80%) border-box;
+  -webkit-mask:linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  animation:spin 9s linear infinite;
+  filter:drop-shadow(0 0 8px rgba(0,255,157,.5));
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.avatar{
+  position:relative;width:150px;height:150px;border-radius:50%;
+  object-fit:cover;z-index:1;display:block;
+  border:1px solid var(--line);
+  box-shadow:0 0 0 4px rgba(0,255,157,.08), 0 0 34px rgba(0,255,157,.25);
+}
+.avatar-fallback{
+  position:absolute;inset:0;border-radius:50%;z-index:1;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 30%, #0c2a1c, #04120a);
+  color:var(--primary);font-size:46px;font-weight:700;font-family:var(--mono);
+  border:1px solid var(--line);box-shadow:0 0 0 4px rgba(0,255,157,.08),0 0 34px rgba(0,255,157,.2);
+  text-shadow:0 0 16px rgba(0,255,157,.6);
+}
+.hero h1{
+  font-size:clamp(32px,6vw,54px);font-weight:700;letter-spacing:.08em;
+  font-family:var(--mono);
+  color:var(--text);
+  text-shadow:0 0 22px rgba(0,255,157,.28);
+}
+.hero .role{
+  margin-top:14px;font-size:clamp(13px,2.2vw,16px);color:var(--text-soft);
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
+  font-family:var(--mono);
+}
+.role-sep{width:4px;height:4px;background:var(--primary);box-shadow:0 0 8px var(--primary)}
+
+/* 打字机行 */
+.type-line{
+  margin-top:22px;min-height:26px;max-width:720px;
+  color:var(--primary);font-family:var(--mono);font-size:14px;letter-spacing:.02em;
+  white-space:pre-wrap;
+}
+.type-line .caret{
+  display:inline-block;width:9px;height:16px;margin-left:3px;vertical-align:-2px;
+  background:var(--primary);box-shadow:0 0 8px var(--primary);
+  animation:blink 1s steps(1) infinite;
+}
+@keyframes blink{50%{opacity:0}}
+
+/* 艺术字座右铭（霓虹） */
+.motto{
+  margin:34px auto 6px;max-width:920px;
+  font-family:var(--sans);
+  font-size:clamp(22px,4.6vw,40px);
+  font-weight:800;letter-spacing:.18em;line-height:1.55;
+  color:var(--text);
+  text-shadow:0 0 10px rgba(0,255,157,.45), 0 0 32px rgba(0,255,157,.22);
+}
+.motto-line{width:140px;height:2px;margin:10px auto 0;background:linear-gradient(90deg,transparent,var(--primary),transparent);box-shadow:0 0 12px var(--primary)}
+
+/* 联系方式 */
+.contacts{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.contact-card{
+  display:flex;align-items:center;gap:11px;
+  padding:9px 16px 9px 9px;border-radius:6px;
+  background:var(--card);border:1px solid var(--line);
+  box-shadow:var(--shadow);backdrop-filter:blur(8px);
+  cursor:pointer;user-select:none;text-align:left;
+  transition:transform var(--dur) var(--ease),box-shadow var(--dur),border-color var(--dur);
+}
+.contact-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:var(--primary)}
+.contact-card:active{transform:scale(.96)}
+.contact-thumb{width:40px;height:40px;border-radius:4px;object-fit:cover;flex:none;border:1px solid var(--line)}
+.contact-thumb-fallback{
+  width:40px;height:40px;border-radius:4px;flex:none;
+  display:flex;align-items:center;justify-content:center;color:var(--primary);
+  border:1px solid var(--line);background:rgba(0,255,157,.05);
+}
+.contact-card .c-label{font-size:11px;color:var(--text-soft);letter-spacing:.08em;font-family:var(--mono)}
+.contact-card .c-value{font-size:14px;font-weight:600;font-family:var(--mono)}
+.contact-card .c-copy{font-size:11px;color:var(--accent);margin-left:4px;opacity:0;transition:opacity var(--dur)}
+.contact-card:hover .c-copy{opacity:1}
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translate(-50%,16px);
+  background:var(--primary);color:#02120a;font-weight:600;
+  padding:9px 20px;border-radius:6px;font-size:13px;font-family:var(--mono);
+  box-shadow:0 0 24px rgba(0,255,157,.5);
+  opacity:0;pointer-events:none;z-index:300;
+  transition:opacity var(--dur),transform var(--dur);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============================================================
+   通用区块
+============================================================ */
+section{max-width:1040px;margin:0 auto;padding:66px 20px 8px;position:relative;z-index:2}
+.sec-title{
+  display:flex;align-items:baseline;gap:14px;
+  font-size:clamp(20px,3.2vw,28px);font-weight:700;letter-spacing:.06em;font-family:var(--mono);
+  margin-bottom:8px;
+}
+.sec-title .t-idx{color:var(--primary);font-size:.72em;text-shadow:0 0 10px rgba(0,255,157,.5)}
+.sec-title::after{
+  content:"";flex:1;height:1px;align-self:center;margin-left:6px;
+  background:linear-gradient(90deg,var(--line),transparent);
+}
+.sec-sub{color:var(--text-soft);font-size:12.5px;margin-bottom:28px;font-family:var(--mono);letter-spacing:.04em}
+.sec-sub::before{content:"// ";color:var(--accent)}
+
+/* 亮点成果 */
+.highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.hl-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 18px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  transition:transform var(--dur) var(--ease),box-shadow var(--dur),border-color var(--dur);
+  backdrop-filter:blur(8px);
+}
+.hl-card::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--primary),transparent)}
+.hl-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lift);border-color:var(--primary)}
+.hl-num{
+  font-size:28px;font-weight:700;line-height:1.2;font-family:var(--mono);
+  color:var(--primary);text-shadow:0 0 16px rgba(0,255,157,.45);
+}
+.hl-card p{font-size:12.5px;color:var(--text-soft);margin-top:6px;line-height:1.6}
+
+/* ============================================================
+   三大方向：霓虹大块（点击弹跳展开）
+============================================================ */
+.blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:760px){.blocks{grid-template-columns:1fr}}
+.big-block{
+  position:relative;border:1px solid var(--line);cursor:pointer;
+  border-radius:8px;min-height:200px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  color:var(--text);padding:28px 20px;font-family:var(--mono);
+  background:var(--card-solid);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  transition:transform var(--dur) var(--ease),box-shadow var(--dur),border-color var(--dur);
+}
+.big-block::after{
+  content:"";position:absolute;inset:0;border-radius:8px;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.02);
+}
+.big-block:hover{transform:translateY(-5px);box-shadow:var(--shadow-lift);border-color:var(--bk-color,var(--primary))}
+.big-block.bounce{animation:bounce .55s var(--ease)}
+@keyframes bounce{
+  0%{transform:scale(1)}
+  30%{transform:scale(.9)}
+  55%{transform:scale(1.05)}
+  75%{transform:scale(.97)}
+  100%{transform:scale(1)}
+}
+.big-block .bk-idx{font-size:11px;letter-spacing:.2em;opacity:.55}
+.big-block .bk-icon{font-size:38px;filter:drop-shadow(0 0 12px var(--bk-glow,rgba(0,255,157,.6)))}
+.big-block .bk-name{font-size:clamp(19px,2.8vw,24px);font-weight:700;letter-spacing:.1em;text-shadow:0 0 14px var(--bk-glow,rgba(0,255,157,.4))}
+.big-block .bk-hint{font-size:11px;opacity:.7;letter-spacing:.08em;color:var(--bk-color,var(--primary))}
+.big-block .bk-deco{position:absolute;pointer-events:none;font-family:var(--mono);color:var(--bk-color,var(--primary));opacity:.08;font-size:80px;font-weight:700;line-height:1}
+
+/* 子块面板 */
+.sub-panel{
+  margin-top:22px;border-radius:8px;
+  background:var(--card);border:1px solid var(--line);
+  box-shadow:var(--shadow);overflow:hidden;display:none;
+  backdrop-filter:blur(8px);
+}
+.sub-panel.open{display:block;animation:panelIn .32s var(--ease)}
+@keyframes panelIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.sub-head{
+  display:flex;align-items:center;gap:11px;
+  padding:14px 20px;border-bottom:1px solid var(--line);
+  font-weight:700;font-size:13px;letter-spacing:.1em;font-family:var(--mono);
+  color:var(--text-soft);
+}
+.sub-head .dot{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 10px currentColor}
+.sub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:20px}
+.sub-item{
+  border:1px solid var(--line);cursor:pointer;font-family:var(--mono);
+  border-radius:6px;padding:16px 16px 14px;
+  color:var(--text);text-align:left;background:var(--card-solid);
+  min-height:110px;display:flex;flex-direction:column;gap:7px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+  transition:transform var(--dur) var(--ease),box-shadow var(--dur),border-color var(--dur);
+  animation:itemIn .4s var(--ease) backwards;
+}
+.sub-item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--si-color,var(--primary));box-shadow:0 0 12px var(--si-color,var(--primary))}
+@keyframes itemIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.sub-item:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:var(--si-color,var(--primary))}
+.sub-item:active{animation:bounce .5s var(--ease)}
+.sub-item .si-title{font-size:15px;font-weight:700;letter-spacing:.02em}
+.sub-item .si-desc{font-size:12px;color:var(--text-soft);line-height:1.55}
+.sub-item .si-more{font-size:11px;margin-top:auto;color:var(--si-color,var(--primary));letter-spacing:.06em}
+
+/* 明细面板 */
+.detail{
+  display:none;grid-column:1 / -1;
+  border-top:1px solid var(--line);
+  padding:22px 22px 26px;
+  background:rgba(0,255,157,.03);
+  animation:panelIn .3s var(--ease);
+}
+.detail.open{display:block}
+.detail h4{font-size:16px;font-weight:700;margin-bottom:10px;font-family:var(--mono);color:var(--text)}
+.detail h4::before{content:"> ";color:var(--primary)}
+.detail .d-tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.detail .d-body{font-size:13.5px;color:var(--text-soft);max-width:760px;line-height:1.8}
+.detail .d-works{margin-top:20px}
+.detail .d-works h5{
+  font-size:12px;color:var(--text-soft);letter-spacing:.16em;margin-bottom:12px;font-family:var(--mono);
+  display:flex;align-items:center;gap:8px;
+}
+.detail .d-works h5::before{content:"[ ]";color:var(--accent)}
+.detail img.cert{
+  max-width:100%;max-height:400px;border-radius:6px;margin:12px 0 4px;cursor:zoom-in;display:block;
+  border:1px solid var(--line);box-shadow:var(--shadow);
+}
+
+/* 多图证书墙（其他认证） */
+.cert-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:14px;margin-top:14px;
+}
+.cert-grid figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.cert-grid img{
+  width:100%;aspect-ratio:3/4;object-fit:contain;
+  background:#0a1218;border:1px solid var(--line);border-radius:6px;
+  padding:6px;cursor:zoom-in;
+  transition:transform var(--dur),border-color var(--dur),box-shadow var(--dur);
+}
+.cert-grid img:hover{
+  transform:translateY(-2px);
+  border-color:var(--accent);
+  box-shadow:0 10px 26px rgba(0,255,157,.18);
+}
+.cert-grid figcaption{
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+  color:var(--text-soft);text-align:center;opacity:.85;
+}
+
+/* ============================================================
+   技能矩阵 / 教育
+============================================================ */
+.matrix{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.mx-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;box-shadow:var(--shadow);backdrop-filter:blur(8px);
+  transition:transform var(--dur) var(--ease),box-shadow var(--dur),border-color var(--dur);
+}
+.mx-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:var(--primary)}
+.mx-card h4{
+  font-size:12px;letter-spacing:.14em;color:var(--text-soft);margin-bottom:14px;font-family:var(--mono);
+  display:flex;align-items:center;gap:8px;
+}
+.mx-card h4 .mx-ico{font-size:15px}
+.badges{display:flex;flex-wrap:wrap;gap:7px}
+.badge{
+  font-size:11.5px;padding:4px 11px;border-radius:4px;font-family:var(--mono);
+  background:rgba(0,255,157,.07);color:var(--primary);
+  border:1px solid rgba(0,255,157,.22);
+  transition:transform var(--dur),background var(--dur),box-shadow var(--dur);
+  cursor:default;
+}
+.badge:hover{transform:translateY(-2px);box-shadow:var(--glow)}
+.badge.b-accent{background:rgba(0,212,255,.07);color:var(--accent);border-color:rgba(0,212,255,.25)}
+.badge.b-warm{background:rgba(255,210,63,.07);color:var(--warn);border-color:rgba(255,210,63,.28)}
+
+.edu-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 26px;box-shadow:var(--shadow);
+  display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap;backdrop-filter:blur(8px);
+  transition:transform var(--dur) var(--ease),box-shadow var(--dur),border-color var(--dur);
+}
+.edu-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:var(--primary)}
+.edu-badge{
+  width:60px;height:60px;border-radius:6px;flex:none;
+  background:var(--card-solid);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--primary);
+  box-shadow:0 0 16px rgba(0,255,157,.2);
+}
+.edu-info{flex:1;min-width:240px}
+.edu-info h4{font-size:17px;font-weight:700;font-family:var(--mono);color:var(--text)}
+.edu-info .edu-meta{color:var(--text-soft);font-size:13px;margin-top:4px;font-family:var(--mono)}
+.edu-info .edu-tags{margin-top:12px}
+
+/* 时间线 */
+.timeline{position:relative;padding-left:24px;margin-top:16px}
+.timeline::before{
+  content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;
+  background:linear-gradient(180deg,var(--primary),transparent);
+}
+.tl-item{position:relative;padding:0 0 16px 16px}
+.tl-item::before{
+  content:"";position:absolute;left:-24px;top:6px;width:10px;height:10px;border-radius:2px;
+  background:var(--bg);border:1px solid var(--primary);box-shadow:0 0 8px rgba(0,255,157,.6);
+}
+.tl-item .tl-time{font-size:11px;color:var(--accent);letter-spacing:.06em;font-family:var(--mono)}
+.tl-item .tl-title{font-weight:700;font-size:14px;margin:2px 0;color:var(--text)}
+.tl-item .tl-desc{font-size:12.5px;color:var(--text-soft)}
+
+/* ============================================================
+   页脚 / 返回顶部
+============================================================ */
+footer{
+  position:relative;z-index:2;
+  text-align:center;padding:52px 20px 40px;margin-top:56px;
+  color:var(--text-soft);font-size:12px;font-family:var(--mono);
+  border-top:1px solid var(--line);
+}
+footer .ft-heart{color:var(--third)}
+#toTop{
+  position:fixed;right:20px;bottom:22px;z-index:120;
+  width:42px;height:42px;border-radius:6px;border:1px solid var(--line);cursor:pointer;
+  background:var(--card-solid);color:var(--primary);font-size:16px;font-family:var(--mono);
+  box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transform:translateY(10px);
+  transition:opacity var(--dur),transform var(--dur),box-shadow var(--dur);
+}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#toTop:hover{box-shadow:var(--shadow-lift);border-color:var(--primary)}
+
+/* 进入动画 */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .5s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* 灯箱 */
+.lightbox{
+  position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.88);
+  display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;
+  backdrop-filter:blur(4px);
+}
+
+/* ============================================================
+   开场：放映机座右铭（横版构图，参考放映机.png）
+   0–1.4s 放映机故障乱闪 → 1.4–2.1s 渐趋稳定
+   → 2.1–3s 偶发卡顿 → 3s 后自动淡入主页面
+============================================================ */
+html.intro-lock{overflow:hidden}
+#intro{
+  position:fixed;inset:0;z-index:500;
+  background:radial-gradient(1400px 900px at 55% 50%, rgba(4,10,16,.68), rgba(0,0,0,.97));
+  overflow:hidden;transition:opacity .55s ease;
+}
+#intro.done{opacity:0;pointer-events:none}
+#intro.gone{display:none}
+
+/* 顶部装饰小标语（不随光柱颜色，独立填色） */
+.intro-tag{
+  position:absolute;left:50%;top:12vh;transform:translateX(-50%);
+  font-family:var(--mono);font-size:clamp(10px,1.5vw,14px);
+  letter-spacing:.62em;color:#00d4ff;
+  text-shadow:0 0 22px rgba(0,212,255,.55);
+  z-index:4;white-space:nowrap;text-align:center;
+  opacity:calc(var(--power,0));
+}
+
+/* 文字主体：屏幕中偏右 */
+.intro-text{
+  position:absolute;left:50%;top:48%;
+  transform:translate(-6%,-50%);
+  z-index:4;text-align:center;width:min(62vw,760px);
+  pointer-events:none;
+}
+.intro-motto{
+  font-family:var(--mono);font-weight:700;
+  font-size:clamp(16px,2.6vw,28px);letter-spacing:.08em;line-height:1.55;
+  color:#e8fff1;
+  text-shadow:0 0 22px rgba(0,255,157,.6), 0 0 60px rgba(0,255,157,.18);
+  opacity:var(--power,0);
+}
+.intro-motto span{display:inline-block;transition:none}
+/* 装饰词单独配色（不随光柱同步） */
+.a-g{color:#00ff9d;text-shadow:0 0 18px rgba(0,255,157,.8), 0 0 40px rgba(0,255,157,.4)}
+.a-c{color:#00d4ff;text-shadow:0 0 18px rgba(0,212,255,.7), 0 0 40px rgba(0,212,255,.35)}
+.a-m{color:#ff4ecd;text-shadow:0 0 18px rgba(255,78,205,.7), 0 0 40px rgba(255,78,205,.35)}
+.intro-motto-cn{
+  margin-top:18px;font-family:var(--mono);
+  font-size:clamp(10px,1.4vw,13px);letter-spacing:.42em;color:#5f8a74;
+  opacity:calc(var(--power,0) * .95);
+}
+
+/* 噪点（整幕布电视无信号） */
+.intro-noise{
+  position:absolute;inset:0;width:100%;height:100%;z-index:5;
+  pointer-events:none;mix-blend-mode:screen;image-rendering:pixelated;
+  opacity:.9;
+}
+
+/* 光柱：径向椭圆，几何由 JS 实时贴合镜头 → 文字 */
+.intro-beam{
+  position:absolute;z-index:2;pointer-events:none;
+  background:radial-gradient(ellipse at 0% 50%,
+    rgba(255,255,255,.85) 0%,
+    rgba(170,255,210,.55) 6%,
+    rgba(0,255,157,.42) 18%,
+    rgba(0,255,157,.22) 38%,
+    rgba(255,235,150,.08) 70%,
+    rgba(0,0,0,0) 92%);
+  filter:blur(2px);
+  opacity:calc(var(--power,0) * .95);
+  mix-blend-mode:screen;
+  will-change:left,top,width,height,transform;
+}
+
+/* 第二层光柱（外散晕黄，质感更自然） */
+.intro-beam-halo{
+  position:absolute;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at 0% 50%,
+    rgba(255,235,150,.35) 0%,
+    rgba(255,210,120,.18) 22%,
+    transparent 75%);
+  filter:blur(10px);
+  opacity:calc(var(--power,0) * .7);
+  mix-blend-mode:screen;
+}
+
+/* 放映机（参考图：横版侧视，居左，底部贴地） */
+.intro-projector{
+  position:absolute;left:7vw;bottom:18vh;width:200px;height:230px;z-index:6;
+  filter:drop-shadow(0 8px 18px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(0,255,157,.2));
+}
+/* 胶片盘（两个圆形紧贴叠放在上方） */
+.ip-reels{display:flex;gap:6px;margin-left:18px}
+.ip-reel{position:relative;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#1c252e,#0a1014 70%);
+  border:2px solid rgba(0,255,157,.4);
+  box-shadow:inset 0 0 0 5px #060b0f, 0 0 18px rgba(0,255,157,.18);
+}
+.ip-reel.r1{width:64px;height:64px}
+.ip-reel.r2{width:46px;height:46px}
+.ip-reel .holes{position:absolute;inset:20%;border-radius:50%;background:
+  radial-gradient(circle at 50% 18%,rgba(0,0,0,.6) 0 5px,transparent 6px),
+  radial-gradient(circle at 82% 50%,rgba(0,0,0,.6) 0 5px,transparent 6px),
+  radial-gradient(circle at 50% 82%,rgba(0,0,0,.6) 0 5px,transparent 6px),
+  radial-gradient(circle at 18% 50%,rgba(0,0,0,.6) 0 5px,transparent 6px)}
+.ip-reel .spokes{position:absolute;inset:14%;border-radius:50%;background:
+  linear-gradient(0deg,transparent 46%,rgba(0,255,157,.55) 46%,rgba(0,255,157,.55) 54%,transparent 54%),
+  linear-gradient(60deg,transparent 46%,rgba(0,255,157,.55) 46%,rgba(0,255,157,.55) 54%,transparent 54%),
+  linear-gradient(120deg,transparent 46%,rgba(0,255,157,.55) 46%,rgba(0,255,157,.55) 54%,transparent 54%);
+  animation:reelspin 2.6s linear infinite}
+.ip-reel.r2 .spokes{animation-duration:2s;animation-direction:reverse}
+.ip-reel .hub{position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%);border-radius:50%;background:#101a14;border:1px solid rgba(0,255,157,.4)}
+@keyframes reelspin{to{transform:rotate(360deg)}}
+
+/* 机身：矩形块，内有散热格栅和圆点装饰，镜头从右侧伸出 */
+.ip-body{
+  position:relative;margin-top:6px;
+  width:158px;height:78px;
+  background:linear-gradient(180deg,#1a242f,#0a1117);
+  border:1px solid rgba(0,255,157,.34);border-radius:6px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -10px 22px rgba(0,0,0,.55);
+}
+.ip-vents{position:absolute;left:14px;right:34px;bottom:10px;height:6px;
+  background:repeating-linear-gradient(90deg,rgba(0,255,157,.24) 0 2px,transparent 2px 7px)}
+.ip-circle{position:absolute;width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle,#1d2832 30%,#0a1218 70%);border:1px solid rgba(0,255,157,.25)}
+.ip-circle.c1{left:24px;top:18px}
+.ip-circle.c2{left:48px;top:22px;width:10px;height:10px}
+.ip-led{position:absolute;right:8px;top:14px;width:6px;height:6px;border-radius:50%;
+  background:#ff4ecd;box-shadow:0 0 8px rgba(255,78,205,.9);animation:ledblink 1.4s infinite}
+@keyframes ledblink{50%{opacity:.25}}
+
+/* 镜头：从机身右侧突出，向右朝外 */
+.ip-lens{
+  position:absolute;right:-44px;top:14px;
+  width:42px;height:50px;
+  background:linear-gradient(180deg,#1c2530,#070b10);
+  border:1px solid rgba(0,255,157,.5);border-radius:6px;
+  clip-path:polygon(0 6%, 60% 6%, 100% 50%, 60% 94%, 0 94%);
+}
+.ip-lens::after{
+  content:"";position:absolute;left:62%;top:50%;transform:translate(-50%,-50%);
+  width:10px;height:22px;border-radius:40%;
+  background:radial-gradient(circle,#ffffff 0%,#00ff9d 60%,transparent 92%);
+  box-shadow:0 0 22px 6px rgba(0,255,157,.85);
+  opacity:var(--power,0);
+  transition:opacity .15s linear;
+}
+
+/* 三脚支架（撑起整个机器） */
+.ip-tripod{position:relative;margin-top:6px;height:64px;width:158px}
+.ip-leg{position:absolute;top:0;width:3px;height:64px;border-radius:2px;
+  background:linear-gradient(180deg,#1c2833 0%,#0a0f14 80%);
+  transform-origin:top center;
+  box-shadow:0 0 6px rgba(0,255,157,.12);
+}
+.ip-leg.l{left:22%;transform:rotate(20deg)}
+.ip-leg.c{left:50%;transform:translateX(-50%)}
+.ip-leg.r{right:22%;transform:rotate(-20deg)}
+
+/* 跳过的按钮 */
+.intro-skip{
+  position:absolute;right:18px;bottom:16px;z-index:7;
+  background:none;border:1px solid rgba(0,255,157,.22);color:#5f8a74;
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;
+  padding:6px 12px;border-radius:4px;cursor:pointer;
+  transition:color var(--dur),border-color var(--dur),box-shadow var(--dur);
+}
+.intro-skip:hover{color:#00ff9d;border-color:#00ff9d;box-shadow:0 0 14px rgba(0,255,157,.25)}
+
+/* 主页 Hero 英文座右铭 */
+.motto-en{
+  margin-top:14px;font-family:var(--mono);
+  font-size:clamp(10px,1.5vw,13px);letter-spacing:.28em;
+  color:#5f8a74;
+}
+@media (max-width:600px){
+  .intro-projector{left:4vw;width:160px;height:188px}
+  .ip-reel.r1{width:50px;height:50px}
+  .ip-reel.r2{width:38px;height:38px}
+  .ip-body{width:124px;height:62px}
+  .ip-tripod{width:124px;height:50px}.ip-leg{height:50px}
+  .ip-lens{right:-34px;width:36px;height:42px}
+  .intro-tag{top:9vh}
+  .intro-text{width:84vw}
+}
+
+/* ============================================================
+   打印样式（黑白）
+============================================================ */
+@media print{
+  #stars,#scanlines,#vignette{display:none !important}
+  :root{--primary:#000;--accent:#333;--text:#000;--text-soft:#444;--line:#bbb}
+  body{background:#fff !important;color:#000}
+  .nav,#toTop,.toast,#intro{display:none !important}
+  .hero{min-height:auto;padding:24px 6px 8px}
+  .avatar-wrap{width:96px;height:96px;margin-bottom:10px}
+  .avatar,.avatar-fallback{width:96px;height:96px}
+  .avatar-ring{animation:none}
+  .motto{text-shadow:none}
+  section{padding:16px 4px}
+  .sub-panel{display:block !important;box-shadow:none;border-color:#bbb}
+  .detail{display:block !important;background:none !important}
+  .hl-card,.mx-card,.edu-card{box-shadow:none}
+  .big-block,.sub-item{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none}
+  .sub-item{animation:none}
+  .badge{border-color:#999;color:#000;background:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- 星空 / 扫描线 / 暗角 -->
+<canvas id="stars" aria-hidden="true"></canvas>
+<div id="scanlines" aria-hidden="true"></div>
+<div id="vignette" aria-hidden="true"></div>
+
+<!-- ======================= 开场：放映机座右铭 ======================= -->
+<div id="intro" aria-hidden="true" style="--power:0">
+  <!-- 两层光柱（halo 在底层柔和黄，beam 在上层荧光） -->
+  <div class="intro-beam-halo" id="introBeamHalo" aria-hidden="true"></div>
+  <div class="intro-beam" id="introBeam" aria-hidden="true"></div>
+
+  <!-- 顶部居中装饰小标语 -->
+  <div class="intro-tag">CREATIVE MEDIA &amp; BROADCAST</div>
+
+  <!-- 文字主体：屏幕中偏右 -->
+  <div class="intro-text">
+    <div class="intro-motto" id="introMotto"></div>
+    <div class="intro-motto-cn">// 竞争永远发生在竞争开始之前</div>
+  </div>
+
+  <!-- 噪点（覆盖整个画面） -->
+  <canvas class="intro-noise" id="introNoise"></canvas>
+
+  <!-- 放映机（横版侧视，居左底部） -->
+  <div class="intro-projector" id="introProj">
+    <div class="ip-reels">
+      <div class="ip-reel r1"><span class="holes"></span><span class="spokes"></span><span class="hub"></span></div>
+      <div class="ip-reel r2"><span class="holes"></span><span class="spokes"></span><span class="hub"></span></div>
+    </div>
+    <div class="ip-body">
+      <span class="ip-circle c1"></span>
+      <span class="ip-circle c2"></span>
+      <span class="ip-vents"></span>
+      <span class="ip-led"></span>
+      <span class="ip-lens"></span>
+    </div>
+    <div class="ip-tripod">
+      <span class="ip-leg l"></span><span class="ip-leg c"></span><span class="ip-leg r"></span>
+    </div>
+  </div>
+
+  <button class="intro-skip" id="introSkip" type="button">[ SKIP ]</button>
+</div>
+
+<!-- ======================= 导航栏 ======================= -->
+<nav class="nav" aria-label="主导航">
+  <a class="nav-logo" href="#hero"><span class="prompt">~/</span>wu-shuyao</a>
+  <div class="nav-links" id="navLinks"></div>
+  <div class="nav-actions">
+    <button class="icon-btn" id="themeBtn" type="button" title="切换深浅色模式" aria-label="切换深浅色模式">◐</button>
+    <button class="icon-btn" id="printBtn" type="button" title="打印 / 导出 PDF" aria-label="打印或导出 PDF">⎙</button>
+  </div>
+</nav>
+
+<!-- ======================= Hero ======================= -->
+<header class="hero" id="hero">
+  <div class="avatar-wrap">
+    <div class="avatar-ring" aria-hidden="true"></div>
+    <img class="avatar" id="avatarImg" src="9.jpg" alt="吴姝瑶个人照片"
+         onerror="this.style.display='none';document.getElementById('avatarFallback').style.display='flex';">
+    <div class="avatar-fallback" id="avatarFallback" style="display:none" aria-hidden="true">吴</div>
+  </div>
+  <h1>吴姝瑶</h1>
+  <p class="role">
+    <span>AI 追求者与探索者</span>
+    <span class="role-sep"></span>
+    <span>AI 音乐 × AI 游戏创作</span>
+    <span class="role-sep"></span>
+    <span>兼具艺术感与创造力</span>
+  </p>
+
+  <p class="type-line" id="typeLine" aria-label="个人定位"></p>
+
+  <div class="motto" id="mottoText" aria-label="座右铭"></div>
+  <div class="motto-line" aria-hidden="true"></div>
+  <p class="motto-en" aria-label="英文座右铭"><span class="a-g">Victory</span> in competition is <span class="a-c">sealed</span> before the contest <span class="a-m">begins</span></p>
+
+  <div class="contacts" id="contacts" role="list" aria-label="联系方式"></div>
+</header>
+
+<main>
+  <!-- ======================= 亮点成果 ======================= -->
+  <section id="highlights" aria-labelledby="hlTitle">
+    <h2 class="sec-title"><span class="t-idx">01</span><span id="hlTitle">亮点成果</span></h2>
+    <p class="sec-sub">30 秒了解核心竞争力</p>
+    <div class="highlights" id="hlGrid"></div>
+  </section>
+
+  <!-- ======================= 三大方向 ======================= -->
+  <section id="blocks" aria-labelledby="bkTitle">
+    <h2 class="sec-title"><span class="t-idx">02</span><span id="bkTitle">三大方向</span></h2>
+    <p class="sec-sub">点击大块弹跳展开，再点子块查看作品成果</p>
+    <div class="blocks" id="blockGrid"></div>
+    <div id="panels"></div>
+  </section>
+
+  <!-- ======================= 技能矩阵 ======================= -->
+  <section id="skills" aria-labelledby="mxTitle">
+    <h2 class="sec-title"><span class="t-idx">03</span><span id="mxTitle">技能矩阵</span></h2>
+    <p class="sec-sub">多维度能力组合</p>
+    <div class="matrix" id="mxGrid"></div>
+  </section>
+
+  <!-- ======================= 教育背景 ======================= -->
+  <section id="education" aria-labelledby="eduTitle">
+    <h2 class="sec-title"><span class="t-idx">04</span><span id="eduTitle">教育背景</span></h2>
+    <p class="sec-sub">双学位在读</p>
+    <div id="eduWrap"></div>
+  </section>
+</main>
+
+<footer>
+  <p>© <span id="ftYear"></span> 吴姝瑶 · 用 AI 与创造力构建有趣的世界 <span class="ft-heart">♥</span></p>
+  <p id="ftUpdate" style="margin-top:4px"></p>
+</footer>
+
+<button id="toTop" type="button" aria-label="返回顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   简历数据（const resume）—— 修改这里即可更新页面内容
+============================================================ */
+const resume = {
+  name: "吴姝瑶",
+  motto: "竞争永远发生在竞争开始之前",
+  positioning: "AI 追求者与探索者，兼具艺术感与创造力，专注 AI 音乐与游戏创作。",
+  contacts: [
+    { label: "电话", value: "131-0405-3770", img: "2.jpg", type: "tel",  v: "13104053770" },
+    { label: "微信", value: "13104053770",  img: "5.jpg", type: "copy", v: "13104053770" },
+    { label: "邮箱", value: "13104053770@163.com", img: "8.jpg", type: "email", v: "13104053770" }
+  ],
+  highlights: [
+    { num: "2 项", text: "阿里巴巴达摩院人工智能训练师 初级 + 高级 双认证" },
+    { num: "5+", text: "AI 方向权威证书（达摩院 / 科大讯飞 / 华为云 等）" },
+    { num: "2 个", text: "独立 AI 创作项目：AI 音乐创作 + AI 游戏开发" },
+    { num: "全流程", text: "短视频从选题、脚本到剪辑的完整创作能力" },
+    { num: "中大型", text: "活动主持与路演汇报经验，现场互动与气氛调动" }
+  ],
+  blocks: [
+    {
+      id: "skills", name: "专业技能", icon: "▣", cls: "", idx: "A",
+      color: "#00ff9d", glow: "rgba(0,255,157,.55)",
+      items: [
+        { title: "演讲与表达", color: "#00ff9d",
+          tags: ["主持", "路演汇报", "现场互动"],
+          body: "演讲能力强，具备优秀的主持与公开表达能力，善于现场互动与气氛调动，能独立完成中大型活动主持与路演汇报。",
+          works: [] },
+        { title: "PPT 设计", color: "#33ffb0",
+          tags: ["视觉设计", "逻辑呈现", "演示材料"],
+          body: "擅长 PPT 视觉设计与逻辑呈现，追求艺术感与信息传达效率，能制作兼具审美与说服力的演示材料。",
+          works: [] },
+        { title: "AI 应用与开发", color: "#00e08c",
+          tags: ["大模型应用", "提示词工程", "AI 工作流", "AI 音乐", "AI 游戏"],
+          body: "持有阿里巴巴达摩院人工智能训练师初级/高级认证，掌握大模型应用、提示词工程与 AI 工作流搭建，可独立完成 AI 音乐、AI 游戏等创意项目。",
+          works: [] },
+        { title: "视觉审美", color: "#00ff9d",
+          tags: ["创意策划", "拍摄", "后期制作", "视觉叙事"],
+          body: "长期积累视觉审美经验，能独立完成短视频创意策划、拍摄与后期制作，具备内容包装与视觉叙事能力。",
+          works: [] },
+        { title: "短视频创作", color: "#2bff9c",
+          tags: ["选题", "脚本", "剪辑", "推荐机制"],
+          body: "熟悉主流短视频平台内容逻辑与推荐机制，具备从选题、脚本到剪辑的全流程创作能力。",
+          works: [] }
+      ]
+    },
+    {
+      id: "projects", name: "项目经历", icon: "⌘", cls: "", idx: "B",
+      color: "#00d4ff", glow: "rgba(0,212,255,.55)",
+      items: [
+        { title: "AI 音乐创作项目", color: "#00d4ff", meta: "独立创作者 · 2026.09 – 至今",
+          tags: ["AI 音乐", "提示词工程", "创意策划"],
+          body: "以独立创作者身份推进 AI 音乐创作项目，将音乐灵感与大模型生成能力结合，探索人机协作下的音乐表达边界。",
+          works: [] },
+        { title: "AI 游戏创作项目", color: "#00c8f0", meta: "独立开发者 · 2026.09 – 至今",
+          tags: ["AI 游戏", "工作流搭建", "玩法设计"],
+          body: "以独立开发者身份探索 AI 游戏创作，利用 AI 工作流加速从玩法构想、内容生成到原型的完整开发链路。",
+          works: [] }
+      ]
+    },
+    {
+      id: "awards", name: "获奖与证书", icon: "◆", cls: "", idx: "C",
+      color: "#ff4ecd", glow: "rgba(255,78,205,.55)",
+      items: [
+        { title: "达摩院人工智能训练师（初级）", color: "#ff4ecd",
+          tags: ["阿里巴巴达摩院"], image: "达摩初级.jpg",
+          body: "阿里巴巴达摩院人工智能训练师初级认证。",
+          works: [] },
+        { title: "达摩院人工智能训练师（高级）", color: "#ff2ec0",
+          tags: ["阿里巴巴达摩院"], image: "达摩高级.jpg",
+          body: "阿里巴巴达摩院人工智能训练师高级认证。",
+          works: [] },
+        { title: "其他认证", color: "#ff6ad6",
+          tags: [], body: "",
+          images: ["小红书.jpg", "证1.jpg", "证2.jpg", "证3.jpg", "证4.jpg", "证5.jpg", "证6.jpg"] }
+      ]
+    }
+  ],
+  matrix: [
+    { icon: "▣", title: "语言表达", badges: ["中文（母语）", "俄语", "英语", "公开演讲"], style: "" },
+    { icon: "⌘", title: "AI 能力", badges: ["提示词工程", "AI 工作流", "大模型应用", "AI 音乐", "AI 游戏"], style: "b-accent" },
+    { icon: "◆", title: "视觉与创作", badges: ["PPT 设计", "短视频剪辑", "创意策划", "视觉叙事"], style: "b-warm" },
+    { icon: "◎", title: "校园与组织", badges: ["活动主持", "路演汇报", "气氛调动", "团队协作"], style: "" }
+  ],
+  education: {
+    school: "黑龙江大学",
+    majors: "国际经济与贸易 + 俄语 双学士学位",
+    time: "2026.09 – 2030.06（预计）",
+    note: "大一新生",
+    timeline: [
+      { time: "2026.09", title: "入学黑龙江大学", desc: "国际经济与贸易 + 俄语双学位，开启本科阶段学习。" },
+      { time: "2026.09 – 至今", title: "AI 创作双项目启动", desc: "同步启动 AI 音乐创作与 AI 游戏创作两个独立项目。" }
+    ]
+  }
+};
+
+/* ============================================================
+   工具函数
+============================================================ */
+const $ = (s, p = document) => p.querySelector(s);
+const el = (tag, cls, html) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (html !== undefined) n.innerHTML = html;
+  return n;
+};
+const esc = s => String(s).replace(/[&<>"']/g, c =>
+  ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+
+/* 邮箱防爬虫：运行时拼接 */
+const safeEmail = () => "13104053770" + "@" + "163.com";
+
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+/* ============================================================
+   导航链接
+============================================================ */
+(function buildNav() {
+  const links = [
+    ["#highlights", "亮点成果"], ["#blocks", "三大方向"],
+    ["#skills", "技能矩阵"], ["#education", "教育背景"]
+  ];
+  const box = $("#navLinks");
+  links.forEach(([href, text], i) => {
+    const a = el("a", "", esc(text));
+    a.href = href;
+    box.appendChild(a);
+  });
+})();
+
+/* ============================================================
+   Hero：打字机 / 座右铭 / 联系方式
+============================================================ */
+(function buildHero() {
+  /* 打字机定位语 */
+  const typeEl = $("#typeLine");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const line = "> " + resume.positioning;
+  if (reduce) {
+    typeEl.textContent = line;
+  } else {
+    let i = 0;
+    const caret = el("span", "caret");
+    typeEl.appendChild(caret);
+    function type() {
+      if (i <= line.length) {
+        typeEl.textContent = line.slice(0, i);
+        typeEl.appendChild(caret);
+        i++;
+        setTimeout(type, 28 + Math.random() * 30);
+      }
+    }
+    setTimeout(type, 400);
+  }
+
+  /* 座右铭逐字点亮 */
+  const mottoEl = $("#mottoText");
+  const chars = [...resume.motto];
+  if (reduce) { mottoEl.textContent = resume.motto; }
+  else {
+    chars.forEach((c, i) => {
+      const s = el("span", "", esc(c));
+      s.style.cssText = `opacity:0;display:inline-block;transform:translateY(12px);transition:opacity .4s ${i*45}ms ease,transform .4s ${i*45}ms var(--ease)`;
+      mottoEl.appendChild(s);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        s.style.opacity = "1"; s.style.transform = "none";
+      }));
+    });
+  }
+
+  /* 联系方式 */
+  const SVG_ICON = {
+    tel:  `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+    wechat: `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8.7 3C4.9 3 2 5.6 2 8.8c0 1.8 1 3.4 2.5 4.5l-.6 2 2.2-1.1c.8.2 1.6.4 2.6.4h.5A5.7 5.7 0 0 1 9 13c0-3.2 3-5.8 6.8-5.8h.5C15.5 5 12.4 3 8.7 3zM6.5 7.2a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm4.6 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zM15.8 8.6C12.6 8.6 10 10.8 10 13.5s2.6 4.9 5.8 4.9c.7 0 1.4-.1 2-.3l1.9 1-.5-1.8c1.3-.9 2.1-2.3 2.1-3.8 0-2.7-2.6-4.9-5.8-4.9zm-2 2.7a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm4 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6z"/></svg>`,
+    email:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>`
+  };
+
+  const box = $("#contacts");
+  resume.contacts.forEach(c => {
+    const card = el("div", "contact-card");
+    card.setAttribute("role", "listitem");
+    card.tabIndex = 0;
+
+    const img = el("img", "contact-thumb");
+    img.src = c.img; img.alt = c.label + "图标";
+    const fb = el("div", "contact-thumb-fallback", SVG_ICON[c.type] || SVG_ICON.email);
+    fb.style.display = "none";
+    img.onerror = () => { img.style.display = "none"; fb.style.display = "flex"; };
+
+    const txt = el("div", "",
+      `<div class="c-label">${esc(c.label)}</div>
+       <div class="c-value">${c.type === "email" ? safeEmail().replace(/@/g, "&#64;") : esc(c.value)}</div>
+       <span class="c-copy">${c.type === "email" ? "点击复制邮箱" : "点击复制"}</span>`);
+
+    card.append(img, fb, txt);
+
+    const doAction = () => {
+      if (c.type === "tel") { location.href = "tel:" + c.v; return; }
+      const target = c.type === "email" ? safeEmail() : c.v;
+      const copy = () => (navigator.clipboard ? navigator.clipboard.writeText(target) : Promise.reject())
+        .then(() => toast("已复制：" + target))
+        .catch(() => { if (c.type === "email") { location.href = "mailto:" + target; } else { toast("请手动复制：" + target); } });
+      copy();
+    };
+    card.addEventListener("click", doAction);
+    card.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); doAction(); }
+    });
+    box.appendChild(card);
+  });
+})();
+
+/* ============================================================
+   亮点成果
+============================================================ */
+(function buildHighlights() {
+  const g = $("#hlGrid");
+  resume.highlights.forEach((h, i) => {
+    const c = el("div", "hl-card reveal");
+    c.style.transitionDelay = (i * 60) + "ms";
+    c.append(el("div", "hl-num", esc(h.num)), el("p", "", esc(h.text)));
+    g.appendChild(c);
+  });
+})();
+
+/* ============================================================
+   三大方向：霓虹大块 + 弹跳展开 + 子块明细
+============================================================ */
+(function buildBlocks() {
+  const grid = $("#blockGrid"), panels = $("#panels");
+
+  resume.blocks.forEach(bk => {
+    /* ---- 大块 ---- */
+    const btn = el("button", "big-block " + bk.cls);
+    btn.type = "button";
+    btn.style.setProperty("--bk-color", bk.color);
+    btn.style.setProperty("--bk-glow", bk.glow);
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", "panel-" + bk.id);
+    btn.append(
+      el("span", "bk-idx", "BLOCK " + bk.idx),
+      el("span", "bk-icon", bk.icon),
+      el("span", "bk-name", esc(bk.name)),
+      el("span", "bk-hint", "[ 点击弹跳展开 ]")
+    );
+    const deco = el("span", "bk-deco", bk.idx);
+    deco.style.cssText = "top:-6px;right:10px";
+    btn.append(deco);
+    grid.appendChild(btn);
+
+    /* ---- 子块面板 ---- */
+    const panel = el("div", "sub-panel");
+    panel.id = "panel-" + bk.id;
+    panel.setAttribute("role", "region");
+    panel.setAttribute("aria-label", bk.name);
+    const head = el("div", "sub-head");
+    const dot = el("span", "dot"); dot.style.color = bk.color; dot.style.background = bk.color;
+    head.append(dot, document.createTextNode(bk.name + " · 明细"));
+    panel.appendChild(head);
+
+    const subGrid = el("div", "sub-grid");
+    bk.items.forEach((it, idx) => {
+      const si = el("button", "sub-item");
+      si.type = "button";
+      si.style.setProperty("--si-color", it.color);
+      si.style.animationDelay = (idx * 60) + "ms";
+      si.setAttribute("aria-expanded", "false");
+      si.setAttribute("aria-controls", `detail-${bk.id}-${idx}`);
+      si.append(
+        el("div", "si-title", esc(it.title)),
+        el("div", "si-desc", esc(it.meta || it.tags.slice(0, 3).join(" · "))),
+        el("div", "si-more", "查看明细 →")
+      );
+      subGrid.appendChild(si);
+
+      /* ---- 明细 ---- */
+      const detail = el("div", "detail");
+      detail.id = `detail-${bk.id}-${idx}`;
+      detail.append(el("h4", "", esc(it.title)));
+      const tags = el("div", "d-tags");
+      (it.meta ? [it.meta, ...it.tags] : it.tags).forEach(t => {
+        tags.appendChild(el("span", "badge", esc(t)));
+      });
+      detail.appendChild(tags);
+      detail.append(el("p", "d-body", esc(it.body)));
+
+      /* 证书图片（可放大） */
+      if (it.image) {
+        const img = el("img", "cert");
+        img.src = it.image;
+        img.alt = it.title + "证书照片";
+        img.loading = "lazy";
+        img.onerror = () => img.remove();
+        img.addEventListener("click", () => {
+          const lb = el("div", "lightbox");
+          const big = el("img");
+          big.src = it.image; big.alt = it.title;
+          big.style.cssText = "max-width:92vw;max-height:88vh;border-radius:6px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6)";
+          lb.appendChild(big);
+          lb.addEventListener("click", () => lb.remove());
+          const escKey = e => { if (e.key === "Escape") { lb.remove(); document.removeEventListener("keydown", escKey); } };
+          document.addEventListener("keydown", escKey);
+          document.body.appendChild(lb);
+        });
+        detail.appendChild(img);
+      }
+
+      /* 证书图片墙（多图，每张可点击放大） */
+      if (it.images && it.images.length) {
+        const grid = el("div", "cert-grid");
+        it.images.forEach((src, ix) => {
+          const fig = el("figure");
+          const img = el("img");
+          img.src = src;
+          img.alt = src;
+          img.loading = "lazy";
+          img.onerror = () => fig.remove();
+          img.addEventListener("click", () => {
+            const lb = el("div", "lightbox");
+            const big = el("img");
+            big.src = src; big.alt = src;
+            big.style.cssText = "max-width:92vw;max-height:88vh;border-radius:6px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6)";
+            lb.appendChild(big);
+            lb.addEventListener("click", () => lb.remove());
+            const escKey = e => { if (e.key === "Escape") { lb.remove(); document.removeEventListener("keydown", escKey); } };
+            document.addEventListener("keydown", escKey);
+            document.body.appendChild(lb);
+          });
+          fig.appendChild(img);
+          fig.appendChild(el("figcaption", "", "图 " + (ix + 1) + " / " + it.images.length));
+          grid.appendChild(fig);
+        });
+        detail.appendChild(grid);
+      }
+
+      /* 作品成果（仅有实际内容时才渲染，无内容不显示占位） */
+      if (it.works && it.works.length) {
+        const works = el("div", "d-works");
+        works.append(el("h5", "", "作品成果 WORKS"));
+        it.works.forEach(w => works.appendChild(el("p", "d-body", "· " + esc(w))));
+        detail.appendChild(works);
+      }
+
+      si.addEventListener("click", () => {
+        si.classList.remove("bounce"); void si.offsetWidth; si.classList.add("bounce");
+        const open = detail.classList.toggle("open");
+        si.setAttribute("aria-expanded", open ? "true" : "false");
+        si.querySelector(".si-more").textContent = open ? "收起明细 ↑" : "查看明细 →";
+        if (open) setTimeout(() => detail.scrollIntoView({ behavior: "smooth", block: "nearest" }), 120);
+      });
+
+      subGrid.appendChild(detail);
+    });
+    panel.appendChild(subGrid);
+    panels.appendChild(panel);
+
+    /* ---- 大块点击 ---- */
+    btn.addEventListener("click", () => {
+      btn.classList.remove("bounce"); void btn.offsetWidth; btn.classList.add("bounce");
+      const open = panel.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.querySelector(".bk-hint").textContent = open ? "[ 点击收起 ]" : "[ 点击弹跳展开 ]";
+      if (open) setTimeout(() => panel.scrollIntoView({ behavior: "smooth", block: "start" }), 160);
+    });
+  });
+})();
+
+/* ============================================================
+   技能矩阵 / 教育背景
+============================================================ */
+(function buildMatrix() {
+  const g = $("#mxGrid");
+  resume.matrix.forEach((m, i) => {
+    const c = el("div", "mx-card reveal");
+    c.style.transitionDelay = (i * 60) + "ms";
+    c.append(el("h4", "", `<span class="mx-ico">${m.icon}</span>${esc(m.title)}`));
+    const b = el("div", "badges");
+    m.badges.forEach(t => b.appendChild(el("span", "badge " + (m.style || ""), esc(t))));
+    c.appendChild(b);
+    g.appendChild(c);
+  });
+})();
+
+(function buildEdu() {
+  const w = $("#eduWrap");
+  const card = el("div", "edu-card reveal");
+  card.append(el("div", "edu-badge", "✎"));
+  const info = el("div", "edu-info");
+  info.append(el("h4", "", esc(resume.education.school)));
+  info.append(el("p", "edu-meta", esc(resume.education.majors) + " ｜ " + esc(resume.education.time)));
+  info.append(el("p", "edu-meta", esc(resume.education.note)));
+  const tags = el("div", "edu-tags badges");
+  ["国际经济与贸易", "俄语", "双学士学位"].forEach(t =>
+    tags.appendChild(el("span", "badge b-accent", esc(t))));
+  info.appendChild(tags);
+  const tl = el("div", "timeline");
+  resume.education.timeline.forEach(t => {
+    const it = el("div", "tl-item");
+    it.append(el("div", "tl-time", esc(t.time)), el("div", "tl-title", esc(t.title)), el("div", "tl-desc", esc(t.desc)));
+    tl.appendChild(it);
+  });
+  info.appendChild(tl);
+  card.appendChild(info);
+  w.appendChild(card);
+})();
+
+/* ============================================================
+   星空画布
+============================================================ */
+(function starfield() {
+  const canvas = $("#stars");
+  const ctx = canvas.getContext("2d");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let stars = [], meteors = [], W = 0, H = 0, dpr = 1;
+  const STAR_COLORS = ["#00ff9d", "#00d4ff", "#ffffff", "#8bffd0", "#b8f0ff"];
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.width = innerWidth * dpr;
+    H = canvas.height = innerHeight * dpr;
+    canvas.style.width = innerWidth + "px";
+    canvas.style.height = innerHeight + "px";
+    const count = Math.floor((innerWidth * innerHeight) / 5200);
+    stars = [];
+    for (let i = 0; i < count; i++) {
+      stars.push({
+        x: Math.random() * W, y: Math.random() * H,
+        r: (Math.random() * 1.3 + 0.2) * dpr,
+        c: STAR_COLORS[(Math.random() * STAR_COLORS.length) | 0],
+        base: Math.random() * 0.7 + 0.2,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.02 + 0.005
+      });
+    }
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    for (const s of stars) {
+      const tw = reduce ? s.base : s.base + Math.sin(t * s.speed + s.phase) * 0.35;
+      ctx.globalAlpha = Math.max(0.08, Math.min(1, tw));
+      ctx.fillStyle = s.c;
+      ctx.beginPath();
+      /* 实时缓慢波动：横向相位波 + 个体相位微扰 */
+      const wy = reduce ? 0 : Math.sin(t * 0.3 + s.x * 0.0022 + s.phase * 0.6) * 4 * dpr;
+      const wx = reduce ? 0 : Math.cos(t * 0.18 + s.y * 0.0018) * 3 * dpr;
+      ctx.arc(s.x + wx, s.y + wy, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    /* 流星 */
+    if (!reduce && Math.random() < 0.004 && meteors.length < 3) {
+      const fromLeft = Math.random() < 0.5;
+      meteors.push({
+        x: (fromLeft ? Math.random() * W * 0.4 : W * 0.6 + Math.random() * W * 0.4),
+        y: Math.random() * H * 0.35,
+        vx: (fromLeft ? 1 : -1) * (3 + Math.random() * 3) * dpr,
+        vy: (2.2 + Math.random() * 2) * dpr,
+        life: 1
+      });
+    }
+    for (let i = meteors.length - 1; i >= 0; i--) {
+      const m = meteors[i];
+      m.x += m.vx; m.y += m.vy; m.life -= 0.02;
+      const tail = 10;
+      const g = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * tail, m.y - m.vy * tail);
+      g.addColorStop(0, "rgba(180,255,230," + Math.max(0, m.life) + ")");
+      g.addColorStop(1, "rgba(0,255,157,0)");
+      ctx.strokeStyle = g; ctx.lineWidth = 1.4 * dpr;
+      ctx.beginPath();
+      ctx.moveTo(m.x, m.y);
+      ctx.lineTo(m.x - m.vx * tail, m.y - m.vy * tail);
+      ctx.stroke();
+      if (m.life <= 0 || m.x < -50 || m.x > W + 50 || m.y > H + 50) meteors.splice(i, 1);
+    }
+  }
+
+  resize();
+  addEventListener("resize", resize);
+
+  if (reduce) {
+    draw(0);
+  } else {
+    let last = 0;
+    function loop(ts) {
+      draw(ts * 0.001);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+})();
+
+/* ============================================================
+   主题切换 / 打印 / 返回顶部 / 进入动画
+============================================================ */
+(function initTheme() {
+  const saved = localStorage.getItem("wsy-theme");
+  /* 黑客风默认深色星空 */
+  const theme = saved || "dark";
+  document.documentElement.dataset.theme = theme;
+  const btn = $("#themeBtn");
+  const sync = () => { btn.textContent = document.documentElement.dataset.theme === "dark" ? "☾" : "☀"; };
+  sync();
+  btn.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("wsy-theme", next);
+    sync();
+  });
+})();
+
+$("#printBtn").addEventListener("click", () => {
+  const opened = [];
+  document.querySelectorAll(".sub-panel:not(.open)").forEach(p => { p.classList.add("open"); opened.push(p); });
+  document.querySelectorAll(".detail:not(.open)").forEach(d => { d.classList.add("open"); opened.push(d); });
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => opened.forEach(x => x.classList.remove("open")), 400);
+  }, 60);
+});
+
+(function initToTop() {
+  const b = $("#toTop");
+  addEventListener("scroll", () => b.classList.toggle("show", scrollY > 480), { passive: true });
+  b.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+})();
+
+(function initReveal() {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(n => io.observe(n));
+})();
+
+/* 导航高亮当前区块 */
+(function spyNav() {
+  const secs = [...document.querySelectorAll("main section, header.hero")];
+  const links = [...document.querySelectorAll(".nav-links a")];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+      }
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  secs.forEach(s => io.observe(s));
+})();
+
+/* 页脚 */
+$("#ftYear").textContent = new Date().getFullYear();
+$("#ftUpdate").textContent = "最后更新：" + new Date().toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric" });
+
+/* 打印前自动展开（原生 Ctrl+P） */
+addEventListener("beforeprint", () => {
+  document.querySelectorAll(".sub-panel,.detail").forEach(x => x.classList.add("open"));
+});
+
+/* ============================================================
+   开场：放映机座右铭（横版，参考放映机.png）
+   时间线：0–1.4s 放映机故障乱闪 → 1.4–2.1s 渐趋稳定
+        → 2.1–3s 偶发卡顿 → 3s 后自动淡入主页面
+   光柱：径向椭圆，从镜头（机身右侧）→ 文字主体左侧，
+        略带向上倾斜，窗口缩放时自动重算对位
+============================================================ */
+(function introScene() {
+  const introEl = document.getElementById("intro");
+  if (!introEl) return;
+  const beamEl = document.getElementById("introBeam");
+  const haloEl = document.getElementById("introBeamHalo");
+  const textEl = introEl.querySelector(".intro-text");
+  const lensEl = introEl.querySelector(".ip-lens");
+  const noiseEl = document.getElementById("introNoise");
+  const mottoEl = document.getElementById("introMotto");
+  const skipBtn = document.getElementById("introSkip");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const MOTTO = "Victory in competition is sealed before the contest begins";
+  const ACCENTS = { "Victory": "a-g", "sealed": "a-c", "begins": "a-m" };
+  const GLYPHS = "!<>-_\\/[]{}=+*^?#$%&@";
+  const NEON = ["#00ff9d", "#00d4ff", "#ff4ecd", "#ffd23f", "#eafff2"];
+
+  /* 构建逐字 span（装饰词用独立配色） */
+  const chars = [];
+  MOTTO.split(" ").forEach((word, wi, arr) => {
+    const cls = ACCENTS[word] || "";
+    for (const ch of word) {
+      const s = el("span", cls, esc(ch));
+      mottoEl.appendChild(s);
+      chars.push({ span: s, ch });
+    }
+    if (wi < arr.length - 1) {
+      const sp = el("span", "", "&nbsp;");
+      mottoEl.appendChild(sp);
+      chars.push({ span: sp, ch: " " });
+    }
+  });
+
+  let alive = true, finished = false;
+
+  /* 功率：驱动光柱亮度 / 镜头亮芯 / 文字亮度 / 噪点浓度 */
+  function setPower(p) {
+    introEl.style.setProperty("--power", p);
+    if (noiseEl) noiseEl.style.opacity = ((1 - p) * 0.85 + 0.08).toFixed(2);
+  }
+
+  /* 光柱几何：镜头末端 → 文字主体左 1/3 */
+  function layoutBeam() {
+    if (!beamEl || !textEl || !lensEl) return;
+    const lr = lensEl.getBoundingClientRect();
+    const tr = textEl.getBoundingClientRect();
+    /* 镜头中心（实际光源点） */
+    const x1 = lr.left + lr.width * 0.7;
+    const y1 = lr.top + lr.height * 0.5;
+    /* 落点：文字左上偏中（光柱打在文字中央偏上） */
+    const x2 = tr.left + tr.width * 0.12;
+    const y2 = tr.top + tr.height * 0.42;
+
+    const dx = x2 - x1, dy = y2 - y1;
+    const len = Math.hypot(dx, dy);
+    /* 角度（CSS 旋转） */
+    const ang = Math.atan2(dy, dx) * 180 / Math.PI;
+    /* 光柱矩形：高度是它的厚度 */
+    const thick = Math.max(70, Math.min(190, len * 0.42));
+    /* 矩形的左上角放在镜头处，向右向下生长 */
+    beamEl.style.left = x1 + "px";
+    beamEl.style.top = (y1 - thick / 2) + "px";
+    beamEl.style.width = len + "px";
+    beamEl.style.height = thick + "px";
+    beamEl.style.transformOrigin = "0 50%";
+    beamEl.style.transform = "rotate(" + ang.toFixed(2) + "deg)";
+    /* 外层 halo 比 beam 更厚更宽更虚 */
+    haloEl.style.left = x1 + "px";
+    haloEl.style.top = (y1 - thick * 1.4 / 2) + "px";
+    haloEl.style.width = len + "px";
+    haloEl.style.height = (thick * 1.4) + "px";
+    haloEl.style.transformOrigin = "0 50%";
+    haloEl.style.transform = "rotate(" + ang.toFixed(2) + "deg)";
+  }
+
+  /* 噪点（每帧绘一格放大到全屏，类似电视无信号） */
+  let nctx = null, nW = 160, nH = 90;
+  if (noiseEl) {
+    noiseEl.width = nW; noiseEl.height = nH;
+    nctx = noiseEl.getContext("2d");
+  }
+  function drawNoise() {
+    if (!nctx) return;
+    const id = nctx.createImageData(nW, nH);
+    const d = id.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const v = Math.random() * 255;
+      d[i] = v * 0.15; d[i + 1] = v; d[i + 2] = v * 0.6;
+      d[i + 3] = Math.random() < 0.5 ? v : v * 0.35;
+    }
+    nctx.putImageData(id, 0, 0);
+  }
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    alive = false;
+    introEl.classList.add("done");
+    document.documentElement.classList.remove("intro-lock");
+    setTimeout(() => introEl.classList.add("gone"), 600);
+  }
+
+  if (reduce) { setPower(1); layoutBeam(); finish(); return; }
+
+  document.documentElement.classList.add("intro-lock");
+  setPower(0);
+  /* 等一帧让 layout 完成再算光柱 */
+  requestAnimationFrame(() => { layoutBeam(); });
+  addEventListener("resize", layoutBeam);
+
+  /* ---- 故障时间线 ---- */
+  const t0 = performance.now();
+  const flick = setInterval(() => {
+    if (!alive) return clearInterval(flick);
+    const t = performance.now() - t0;
+    if (t < 1400) {
+      /* 像坏了一样：间歇性闪光 */
+      if (Math.random() < 0.45) {
+        introEl.style.setProperty("--power", Math.random() < 0.45 ? 0 : 0.4 + Math.random() * 0.55);
+        if (noiseEl) noiseEl.style.opacity = "0.92";
+      }
+    } else if (t < 2100) {
+      /* 逐渐稳定 */
+      setPower(Math.min(1, (t - 1400) / 700) * (0.88 + Math.random() * 0.12));
+    } else if (t < 3000) {
+      /* 稳定中偶发卡顿几下 */
+      if (Math.random() < 0.08) setPower(0.1 + Math.random() * 0.3);
+      else setPower(0.94 + Math.random() * 0.06);
+    } else {
+      clearInterval(flick);
+      setPower(1);
+    }
+  }, 42);
+
+  /* ---- 乱码波浪主循环 ---- */
+  const waveStart = performance.now();
+  function loop(now) {
+    if (!alive) return;
+    const t = (now - waveStart) / 1000;
+    const len = chars.length;
+    const front = ((t * 13) % (len + 16)) - 8; /* 波浪前沿从左向右扫 */
+    for (let i = 0; i < len; i++) {
+      const c = chars[i];
+      if (c.ch === " ") { c.span.style.transform = ""; continue; }
+      const d = Math.abs(i - front);
+      if (d < 5.5 || Math.random() < 0.02) {
+        const g = GLYPHS[(Math.random() * GLYPHS.length) | 0];
+        if (c.span.textContent !== g) c.span.textContent = g;
+        c.span.style.color = NEON[(Math.random() * NEON.length) | 0];
+      } else {
+        if (c.span.textContent !== c.ch) c.span.textContent = c.ch;
+        c.span.style.color = "";
+      }
+      /* 字符像波浪一样上下浮动 */
+      c.span.style.transform = "translateY(" + (Math.sin(t * 2 + i * 0.35) * 2.5).toFixed(1) + "px)";
+    }
+    /* 噪点每两帧画一次，画布极小然后 CSS 拉伸到全屏，伪造电视信号 */
+    if ((now | 0) % 2 === 0) drawNoise();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  /* 文字入场稍微淡入，更像"画面在稳定"的感觉 */
+  if (mottoEl) {
+    mottoEl.style.transition = "opacity .4s ease";
+  }
+
+  skipBtn.addEventListener("click", finish);
+  /* 约 3 秒自动切换进入主页面 */
+  setTimeout(finish, 3000);
+})();
+</script>
+</body>
+</html>
